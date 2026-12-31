@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | StudySpace</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+</head>
+
+<body>
+
+    <section class="auth-section">
+
+        <div class="auth-card">
+
+            <div class="auth-heading">
+
+                <h1>Welcome <span>back.</span></h1>
+
+                <p>Login to continue your learning journey.</p>
+
+            </div>
+
+            <form method="POST" action="{{ url_for('main.login') }}" novalidate>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">
+                        Email Address
+                    </label>
+
+                    <input type="email"
+                           class="form-control auth-input"
+                           id="email"  name="email"
+                           placeholder="Enter your email"
+                           required>
+                </div>
+
+
+                <div class="mb-4">
+                    <label for="password" class="form-label">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           class="form-control auth-input"
+                           id="password" name="password"
+                           placeholder="Enter your password"
+                           required>
+                </div>
+
+
+                <button type="submit"
+                        class="btn btn-dark auth-submit w-100">
+                    Login
+                </button>
+
+            </form>
+
+             <p class="auth-switch">
+                Don't have an account?
+            <a href="{{ url_for('main.register') }}">Register</a>
+            </p>
+            
+        </div>
+
+    </section>
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <script>
+            {% for category, message in messages %}
+                Toastify({
+                    text: {{ message | tojson }},
+                    duration: 3500,
+                    gravity: "top",
+                    position: "right",
+                    close: true,
+                    stopOnFocus: true,
+                    className: "studyspace-toast {{ category }}"
+                }).showToast();
+            {% endfor %}
+        </script>
+    {% endif %}
+{% endwith %}
+
+</body>
+</html>
